@@ -5,6 +5,7 @@
 // Run: npx tsx scripts/dynadot-bulk-purchase.ts --list generated-domains.csv
 // Outputs: purchased-domains.csv
 
+import fs from "node:fs";
 import { required, parseArgs, readCsv, writeCsv, sleep, confirm, retry } from "./_lib.ts";
 
 async function walletBalance(apiKey: string): Promise<number> {
@@ -28,6 +29,10 @@ async function register(domain: string, apiKey: string): Promise<{ success: bool
 async function main() {
   const { flags } = parseArgs();
   const listPath = (flags.list as string) || "generated-domains.csv";
+  if (!fs.existsSync(listPath)) {
+    console.error(`No CSV at ${listPath}. Run dynadot-generate-domains.ts first, or pass --list <file>.`);
+    process.exit(1);
+  }
   const apiKey = required("DYNADOT_API_KEY");
 
   const rows = readCsv(listPath).filter(r => r.available === "yes");

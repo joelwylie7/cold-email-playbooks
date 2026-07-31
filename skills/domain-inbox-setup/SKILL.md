@@ -95,19 +95,12 @@ Use the wait. Build your list (`/ai-ark-list-builder`), write your copy (`/cold-
 
 ### Step 7: Connect the senders into EmailBison
 
-Once inboxes are ACTIVE and warmed, export them from Zapmail into EmailBison:
+Once inboxes are ACTIVE and warmed, connect them to EmailBison. Two routes:
 
-```
-POST https://api.zapmail.ai/api/v2/exports/mailboxes
-Header: x-auth-zapmail: <ZAPMAIL_API_KEY>
+1. **Zapmail's export integration**, if EmailBison appears under Exports > connected accounts in your Zapmail dashboard: link the account, export with `"status": "ACTIVE"` only. Exporting In Progress inboxes fails silently and you'll wonder where your senders went.
+2. **Credentials export + import** (always works): export the mailbox credentials from Zapmail (email, password, IMAP/SMTP hosts), then in EmailBison use Sender Emails > import to connect them in bulk.
 
-Body: {"apps": ["EMAILBISON"], "ids": [], "excludeIds": [], "tagIds": [],
-       "contains": "sarah", "status": "ACTIVE"}
-```
-
-Link your EmailBison account in Zapmail's dashboard first (Exports > connected accounts), then always filter by `"status": "ACTIVE"`: exporting In Progress inboxes fails silently and you'll wonder where your senders went.
-
-Verify the landing: `GET /api/sender-emails` on EmailBison, paginate to `meta.last_page`, and confirm the count matches what you exported. If you see exactly 15, you read one page of a paginated list, not the total (see `/emailbison-api`).
+Verify the landing either way: `GET /api/sender-emails` on EmailBison, paginate to `meta.last_page`, and confirm the count matches what you connected. If you see exactly 15, you read one page of a paginated list, not the total (see `/emailbison-api`).
 
 ## Common gotchas
 

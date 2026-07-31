@@ -12,8 +12,8 @@
 - Endpoints: `POST /companies` (search), `POST /people` (search), `POST /people/export`
   (async paid export, max 10k/req, ~1 credit per record), `GET /people/export/{trackId}/inquiries/statistics`
   (poll), `GET /people/export/{trackId}/inquiries?page=&size=` (results), `GET /payments/credits` (balance).
-  NOTE endpoint discrepancy: internal CLI polls `/inquiries/statistics`; the export script + runbook use
-  `/{trackId}/statistics`. VERIFY which is real before publishing the export script.
+  RESOLVED 2026-07-31: `/{trackId}/statistics` verified live (10-record test export polled to DONE
+  and fetched successfully). The public script uses it, with `/inquiries/statistics` as a 404 fallback.
 - Search body: `{account?, contact?, page (0-based), size}`; size 0-100 search, 1-10000 export.
 - Filter shapes: SearchMatch fields (`industries`, `technologies`, `keyword`, titles...) use
   `{"any":{"include":{"mode":"SMART|WORD|STRICT","content":[...]},"exclude":{...}}}` — the doc'd flat
