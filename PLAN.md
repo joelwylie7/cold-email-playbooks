@@ -20,7 +20,7 @@ branded link to pipelineplaybooks.com in the README.
 | Decision | Answer |
 |---|---|
 | Name / home | `cold-email-playbooks`, Joel's personal GitHub |
-| Stack | AI Ark (lists) · Kitt + LeadMagic (verification) · EmailBison (sending) · Dynadot + Zapmail (infra, adapted from Eric's with credit) |
+| Stack | AI Ark (lists) · Kitt (verification — bring-your-own lists ONLY; AI Ark exports are never re-verified; no LeadMagic in v1) · EmailBison (sending) · Dynadot + Zapmail (infra, adapted from Eric's with credit — confirmed) |
 | Doctrine depth | Full doctrine, sanitized (client names/data stripped; the moat is execution) |
 | Code | Runnable TypeScript scripts (`npx tsx`), zero-dependency `_lib.ts` pattern, bring-your-own keys via `.env` |
 | Packaging | Every skill folder fully self-contained so it can be given away standalone; whole-repo and per-skill giveaway both supported. Website pages / deck = later phase. |
@@ -79,7 +79,7 @@ missing `name:` frontmatter on one skill. → Final audit phase greps for all of
 |---|---|---|
 | `ai-ark-list-builder` | `ai-ark-cli` + list-building skill | Search → export → poll by trackId; targeting patterns |
 | `ai-ark-api` | AI Ark gotchas | Reference: person keywords ignored (use `account.keyword`), `job_duration_min` = months, placeholder webhook + polling |
-| `email-verification` | Kitt + LeadMagic scripts | Kitt primary (cheap), LeadMagic as validator/waterfall; CONC≤3; when NOT to verify |
+| `email-verification` | Kitt scripts | **Rule #1: AI Ark exports need NO re-verification.** Kitt is for bring-your-own lists (scraped, bought, CRM exports); CONC≤3 |
 | `list-hygiene` | exclusion doctrine | Mimecast/Barracuda MX exclusion (hard rule, silent + automatic), dedup, catch-all handling, exclusion lists |
 
 ### Track 4 — Infrastructure
@@ -116,7 +116,7 @@ Content lives in numbered `references/`:
 04-sequence-structure.md       the 4-step architecture + a complete example sequence
 05-domain-inbox-setup.md       Dynadot + Zapmail walkthrough
 06-list-building-ai-ark.md     AI Ark end to end
-07-verification-kitt.md        Kitt + LeadMagic waterfall
+07-verification-kitt.md        when to verify (own lists) vs not (AI Ark), Kitt how-to
 08-emailbison-api.md           API reference
 09-reply-handling.md           classification + drafting + follow-ups (condensed)
 10-legal-compliance.md         CAN-SPAM / GDPR / unsubscribe / physical address
@@ -129,10 +129,10 @@ drifted. We **condense + link** instead of duplicating.
 
 ### Scripts (in `cold-email-starter-kit/scripts/` + per-skill `scripts/`)
 - `_lib.ts` — zero-dep runtime (write fresh, Eric-style)
-- `setup-env.sh`, `verify-credentials.ts` (AI Ark, Kitt, LeadMagic, EmailBison, Dynadot, Zapmail)
+- `setup-env.sh`, `verify-credentials.ts` (AI Ark, Kitt, EmailBison, Dynadot, Zapmail)
 - `dynadot-generate-domains.ts`, `dynadot-bulk-purchase.ts` (confirm-before-spend), `zapmail-setup.ts` — adapted from Eric's (MIT)
 - `ai-ark-export.ts` (search → export → poll by trackId → CSV) — sanitized from `ai-ark-cli`
-- `kitt-verify.ts` (+ LeadMagic waterfall) — sanitized from `kitt-verify-*.ts`
+- `kitt-verify.ts` — sanitized from `kitt-verify-*.ts` (bring-your-own lists only)
 - `mx-exclusion-check.ts` — Mimecast/Barracuda MX filter, from `build-exclusion-lists.py` logic (port to TS)
 - `emailbison-create-campaign.ts`, `emailbison-upload-leads.ts`, `emailbison-pull-analytics.ts` — sanitized from `emailbison-cli` (DRAFT-only, no activate)
 
@@ -181,9 +181,14 @@ cold-email-playbooks/
 
 ## Open questions (running list)
 
-- Dynadot/Zapmail: Joel hasn't confirmed he actually uses these — we're adopting
-  Eric's recommendation. Fine for v1? Or swap for what PP actually uses?
 - Case-study numbers: which real results (if any) are OK to cite publicly?
-- README credibility claim wording: "~10 live client accounts" — confirm Joel is
-  happy stating that publicly.
 - GitHub repo visibility timing: build private first, flip public when audited.
+
+## Resolved (2026-07-31)
+
+- Dynadot + Zapmail confirmed for the infra track ("yes use this").
+- README credibility wording: say **"all my clients"**, never a number
+  (e.g. "the system that runs every Pipeline Playbooks client account").
+- Verification: Kitt only, no LeadMagic in v1. AI Ark exports are NEVER
+  re-verified; Kitt is strictly for lists users bring from elsewhere.
+- Skill list approved as proposed (19 skills, 6 tracks).

@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies / build
+node_modules/
+dist/
+
+# Your data never belongs in this repo
+/profiles
+leads-*.csv
+export-*.csv
+verified-*.csv
+campaign-plan-*.md
+profile.yaml
+
+# OS / editor noise
+.DS_Store
+*.log
+.claude/
+.obsidian/
+.cursor/
