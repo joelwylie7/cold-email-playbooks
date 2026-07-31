@@ -179,9 +179,26 @@ cold-email-playbooks/
 10. **Publish** — create GitHub repo (Joel confirms), push, then distribution phase
     (per-skill website pages, deck) as v1.1
 
+## Status (2026-07-31): BUILD COMPLETE, ready for Joel's read-through
+
+Phases 1-9 done. 21 skills + starter kit (router + 14 refs) + kickoff + roadmap +
+17 scripts. Live-tested: verify-credentials (AI Ark + EmailBison real APIs),
+MX checker, EmailBison analytics (real workspace), full AI Ark export cycle
+(10-record paid test, submit → poll → CSV). Independent reviewer pass ran;
+all must-fixes applied (doc-script drift, money-confirm gates, gitignore
+coverage, real-stat generalization).
+
+Remaining before publish:
+1. Joel reads the repo (start: README, then any skill).
+2. Joel decides: cite real anonymized results (the Mimecast 7%/77% stat is
+   currently generalized) or keep qualitative.
+3. Create the GitHub repo under Joel's personal account (need the handle),
+   push private, flip public when happy. Replace README's REPLACE-ME clone URL.
+4. Delete PLAN.md and docs/api-extract-INTERNAL.md in the publish commit.
+
 ## Open questions (running list)
 
-- Case-study numbers: which real results (if any) are OK to cite publicly?
+- Case-study numbers: real results generalized for now; Joel can OK specifics.
 - GitHub repo visibility timing: build private first, flip public when audited.
 
 ## Resolved (2026-07-31)
