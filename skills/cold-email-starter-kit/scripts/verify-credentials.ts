@@ -22,7 +22,7 @@ async function checkAiArk(): Promise<Check> {
     });
     if (!r.ok) return { service: "AI Ark", status: "❌", notes: `HTTP ${r.status} — key rejected?` };
     const j: any = await r.json();
-    const credits = j?.credits?.total ?? j?.credits ?? j?.balance ?? JSON.stringify(j).slice(0, 60);
+    const credits = j?.total ?? j?.credits?.total ?? j?.credits ?? JSON.stringify(j).slice(0, 60);
     return { service: "AI Ark", status: "✅", notes: `Credits: ${credits}` };
   } catch (e: any) {
     return { service: "AI Ark", status: "❌", notes: `Network error: ${e.message}` };
