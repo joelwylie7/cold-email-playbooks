@@ -65,21 +65,14 @@ The inboxes go into warmup and stay there for 2-3 weeks before any real send. Th
 
 Use the window: offer (`02`), copy (`03`), sequence (`04`), list (`06`). You should be launch-ready the day warmup finishes.
 
-## Step 7: export senders into EmailBison
+## Step 7: connect senders into EmailBison
 
-Link your EmailBison account in Zapmail's dashboard first (Exports, connected accounts). Then export, always filtered to ACTIVE:
+Two routes, once inboxes show ACTIVE:
 
-```
-POST https://api.zapmail.ai/api/v2/exports/mailboxes
-Header: x-auth-zapmail: <ZAPMAIL_API_KEY>
+1. **Zapmail's export integration**, if EmailBison appears under Exports, connected accounts in your Zapmail dashboard: link the account and export, always filtered to `"status": "ACTIVE"`. Exporting In Progress inboxes fails silently and you'll wonder where your senders went.
+2. **Credentials export + import** (always works): export the mailbox credentials from Zapmail (email, password, IMAP/SMTP hosts), then in EmailBison use Sender Emails, import to connect them in bulk.
 
-{"apps": ["EMAILBISON"], "ids": [], "excludeIds": [], "tagIds": [],
- "contains": "sarah", "status": "ACTIVE"}
-```
-
-Exporting In Progress inboxes fails silently and you'll wonder where your senders went.
-
-Verify the landing on the EmailBison side: `GET /api/sender-emails`, paginating every page to `meta.last_page`, and confirm the count matches what you exported. If you see exactly 15, you read one page of a paginated list, not the total; EmailBison returns 15 per page always (see `/emailbison-api`).
+Verify the landing on the EmailBison side: `GET /api/sender-emails`, paginating every page to `meta.last_page`, and confirm the count matches what you connected. If you see exactly 15, you read one page of a paginated list, not the total; EmailBison returns 15 per page always (see `/emailbison-api`).
 
 ## The gotchas that actually bite
 

@@ -116,8 +116,8 @@ Content lives in numbered `references/`:
 04-sequence-structure.md       the 4-step architecture + a complete example sequence
 05-domain-inbox-setup.md       Dynadot + Zapmail walkthrough
 06-list-building-ai-ark.md     AI Ark end to end
-07-verification-kitt.md        when to verify (own lists) vs not (AI Ark), Kitt how-to
-08-emailbison-api.md           API reference
+07-verification.md             when to verify (own lists) vs not (AI Ark), Kitt how-to
+08-emailbison.md               EmailBison orientation + trap table
 09-reply-handling.md           classification + drafting + follow-ups (condensed)
 10-legal-compliance.md         CAN-SPAM / GDPR / unsubscribe / physical address
 11-pre-launch-checklist.md     the QA gate

@@ -8,7 +8,7 @@ Clone the repo, bring your own API keys, point Claude Code at it, and go from ze
 
 ## What's in here
 
-19 skills plus a full starter kit, organized in 6 tracks.
+21 skills plus a full starter kit, organized in 6 tracks.
 
 ### Track 1: Strategy & Offers (before you send anything)
 - **`cold-email-kickoff`**: the guided "start here" orchestrator (recommended entry point)
