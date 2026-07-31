@@ -40,7 +40,7 @@ Avoid `.info`, `.xyz`, `.click`, `.top` and friends. Recipients and filters both
 
 ## Step 3: nameservers to Zapmail
 
-The purchase script points the new domains at Zapmail's nameservers (re-run with `--ns-only` if needed). Then wait 15-20 minutes for DNS propagation before moving on; Zapmail rejects domains it can't see yet.
+The setup script (`zapmail-setup.ts`) switches the new domains to Zapmail's nameservers as its first phase. Then wait 15-20 minutes for DNS propagation before moving on; Zapmail rejects domains it can't see yet.
 
 ## Step 4: connect domains on Zapmail
 

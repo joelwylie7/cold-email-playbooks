@@ -47,7 +47,7 @@ Verification cannot fix this. It's a receiver policy problem, not a bad-address 
 **The rule: check MX records for every domain on the list and silently exclude any domain whose MX points at Mimecast or Barracuda.** Silently means it's automatic, not a judgment call, not optional, and not something you agonise over per lead. Those leads were never reachable by cold email; they cost you nothing to drop and a domain reputation to keep.
 
 ```bash
-npx tsx scripts/mx-exclusion-check.ts --input leads.csv --out sendable.csv
+npx tsx scripts/mx-exclusion-check.ts --csv leads.csv
 ```
 
 What it does:

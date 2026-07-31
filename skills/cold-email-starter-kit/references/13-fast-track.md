@@ -76,7 +76,7 @@ The script prints the record count and estimated credit cost and waits for your 
 
 - **AI Ark export:** do NOT verify it. It's verified at source; paying to verify it again is the classic beginner tax (doc `07-verification.md`).
 - **A list from anywhere else** (scraped, bought, CRM export): verify it now with `kitt-verify.ts`, keep `valid`, decide on `valid-risky`, drop `invalid`.
-- **Every list, no exceptions:** run `/list-hygiene`. Dedup, exclusion lists, and the MX check that silently drops Mimecast and Barracuda domains. On one real list, 7% of leads on those gateways produced 77% of all bounces. This step is not optional.
+- **Every list, no exceptions:** run `/list-hygiene`. Dedup, exclusion lists, and the MX check that silently drops Mimecast and Barracuda domains. A small slice of a list on those gateways reliably produces the large majority of its bounces. This step is not optional.
 
 You now have a clean `leads.csv` sitting ready, roughly 19 days before anything can send to it. Good. That order of operations is deliberate.
 

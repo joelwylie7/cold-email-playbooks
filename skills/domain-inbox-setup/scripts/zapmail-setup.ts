@@ -9,7 +9,8 @@
 // poll assignable → 4) create 2 inboxes per domain. Provisioning then takes
 // 4-6 hours; connect the finished inboxes to EmailBison afterwards.
 
-import { env, required, parseArgs, readCsv, writeCsv, sleep, retry } from "./_lib.ts";
+import fs from "node:fs";
+import { env, required, parseArgs, readCsv, writeCsv, sleep, retry, confirm } from "./_lib.ts";
 
 const ZAPMAIL_NS = ["pns61.cloudns.net", "pns62.cloudns.com", "pns63.cloudns.net", "pns64.cloudns.uk"];
 
@@ -133,6 +134,10 @@ async function main() {
   const dynadotKey = required("DYNADOT_API_KEY");
   const zapmailKey = required("ZAPMAIL_API_KEY");
 
+  if (!fs.existsSync(domainsFile)) {
+    console.error(`No CSV at ${domainsFile}. Run dynadot-bulk-purchase.ts first, or pass --domains <file>.`);
+    process.exit(1);
+  }
   const domains = readCsv(domainsFile).filter(r => r.status === "purchased").map(r => r.domain);
   if (domains.length === 0) {
     console.error(`No purchased domains in ${domainsFile}.`);
@@ -160,6 +165,12 @@ async function main() {
   const assignable = await waitUntilAssignable(domains, zapmailKey, 30);
   console.log(`✅ ${assignable.length} domains assignable.\n`);
 
+  // Inboxes are the billable unit on Zapmail, so this is the money gate.
+  const inboxCount = assignable.length * 2;
+  if (!flags.yes) {
+    const ok = await confirm(`Phase 4 creates ${inboxCount} inboxes on ${assignable.length} domains, billed on your Zapmail plan. Continue?`);
+    if (!ok) { console.log("Stopped before inbox creation. Re-run when ready (phases 1-3 are done and idempotent)."); process.exit(0); }
+  }
   console.log("Phase 4/4: creating inboxes...");
   const results = await createMailboxes(assignable, firstName, lastName, prefix1, prefix2, zapmailKey);
   const rows: any[] = [];

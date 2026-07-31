@@ -66,7 +66,7 @@ That confirm step is deliberate and I won't remove it. Never let a script spend 
 
 ### Step 3: Switch nameservers to Zapmail
 
-The purchase script (or a re-run with `--ns-only`) points every new domain at Zapmail's nameservers via Dynadot's `set_ns` command, batched 100 at a time.
+The setup script (`zapmail-setup.ts`, phase 1) points every new domain at Zapmail's nameservers via Dynadot's `set_ns` command, batched 100 at a time.
 
 Then wait 15-20 minutes for DNS propagation. Don't push on: Zapmail will just reject domains it can't see yet.
 

@@ -32,7 +32,7 @@ Unverified outside lists routinely run 10-30% invalid. Sending to that burns you
 The reference script wraps the Kitt API with the safety behaviour built in:
 
 ```bash
-npx tsx scripts/kitt-verify.ts --input leads.csv --out verified.csv
+npx tsx scripts/kitt-verify.ts --csv leads.csv --cap 500
 ```
 
 What it does, and why each part matters:
@@ -42,7 +42,7 @@ What it does, and why each part matters:
 - **Capped per run.** The script caps how many addresses one invocation will verify, and tells you the count and estimated cost before starting. Confirm before it spends. On a big or expensive list, run a small batch first (a few hundred), sanity-check the verdict distribution, then let the full run go.
 - **Retries with backoff.** Transient failures retry automatically; you don't babysit it.
 
-Run `npx tsx scripts/kitt-verify.ts --help` for the full flag list.
+Flags: `--csv <file>` (required), `--cap N` (default 500, controls spend), `--email-column name` (default "email"). Output is always `verified-leads.csv` plus a resumable `.kitt-state.json`.
 
 ## Reading the verdicts
 

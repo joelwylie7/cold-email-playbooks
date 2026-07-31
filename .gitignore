@@ -9,11 +9,18 @@ dist/
 
 # Your data never belongs in this repo
 /profiles
+*-leads.csv
 leads-*.csv
 export-*.csv
 verified-*.csv
+*-domains.csv
+inboxes.csv
 campaign-plan-*.md
 profile.yaml
+targeting.json
+steps.json
+.aiark-tracks.json
+.kitt-state.json
 
 # OS / editor noise
 .DS_Store

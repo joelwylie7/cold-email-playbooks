@@ -1,6 +1,6 @@
 ---
 name: cold-email-kickoff
-description: The guided "start here" orchestrator for this whole repo. Asks a few situational questions one at a time, runs the right skills in the right order, and produces a consolidated campaign plan plus the exact next skill for your situation. Triggers on "start here", "where do I start", "I'm new", "I'm new to cold email", "set up cold email", "get me started", "kick off", "first campaign", "I just cloned this repo", "walk me through this", "onboard me", "what do I do first", "help me start", "begin", or any first invocation by someone who has not run cold email through this system before. If someone is staring at 20 skills with no idea which to run, this is the answer.
+description: The guided "start here" orchestrator for this whole repo. Asks a few situational questions one at a time, runs the right skills in the right order, and produces a consolidated campaign plan plus the exact next skill for your situation. Triggers on "start here", "where do I start", "I'm new", "I'm new to cold email", "set up cold email", "get me started", "kick off", "first campaign", "I just cloned this repo", "walk me through this", "onboard me", "what do I do first", "help me start", "begin", or any first invocation by someone who has not run cold email through this system before. If someone is staring at 21 skills with no idea which to run, this is the answer.
 ---
 
 # Cold Email Kickoff

@@ -15,7 +15,7 @@
 // Every call costs a credit, so runs are capped (default 500) and resumable.
 
 import fs from "node:fs";
-import { required, parseArgs, readCsv, writeCsv, sleep } from "./_lib.ts";
+import { required, parseArgs, readCsv, writeCsv, sleep, confirm } from "./_lib.ts";
 
 const KEY = required("KITT_API_KEY");
 const STATE_FILE = ".kitt-state.json";
@@ -35,7 +35,7 @@ async function verify(email: string): Promise<Verdict & { funds?: boolean }> {
       // Out-of-credits can arrive as a 402 OR a raw 500. Check the body either way,
       // otherwise a dead account burns 12 retries on every remaining address.
       if (!r.ok && /fund|credit|balance/i.test(text)) return { verdict: "NOFUNDS", funds: true };
-      if (r.status === 402) {
+      if (r.status === 402 || r.status === 429) {
         await sleep(Math.min(20000, 3000 * (a + 1))); // throttled: wait it out
         continue;
       }
@@ -80,8 +80,11 @@ async function main() {
     .slice(0, cap);
 
   console.log(`${rows.length} rows in CSV | ${todo.length} unverified to do this run (cap ${cap})`);
-  console.log(`This will spend up to ${todo.length} Kitt credits. Ctrl-C now if that's wrong.\n`);
-  await sleep(3000);
+  if (!flags.yes) {
+    const ok = await confirm(`This will spend up to ${todo.length} Kitt credits. Continue?`);
+    if (!ok) { console.log("Cancelled. Nothing spent."); process.exit(0); }
+  }
+  console.log();
 
   let done = 0;
   let stop = false;
@@ -95,7 +98,8 @@ async function main() {
         break;
       }
       const { funds, ...v } = results[j];
-      state[chunk[j]] = v;
+      // Never cache transient errors as verdicts: an err:* email retries on the next run.
+      if (!v.verdict.startsWith("err:")) state[chunk[j]] = v;
     }
     done += chunk.length;
     fs.writeFileSync(STATE_FILE, JSON.stringify(state)); // persist after every chunk: killable + resumable

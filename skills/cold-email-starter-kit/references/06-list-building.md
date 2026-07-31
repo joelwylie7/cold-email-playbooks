@@ -61,7 +61,7 @@ polls until done (a 409 while polling just means still processing) and pages the
 - **Lists from anywhere else: ALWAYS verify with Kitt.** Scraped, purchased, CRM exports, old campaign lists, partner CSVs. Outside lists routinely run 10-30% invalid, and sending to that burns your domains for weeks.
 
 ```bash
-npx tsx skills/email-verification/scripts/kitt-verify.ts --input leads.csv --out verified.csv
+npx tsx skills/email-verification/scripts/kitt-verify.ts --csv leads.csv --cap 500
 ```
 
 Resumable, capped per run, confirms cost before spending, and holds concurrency at 3 because the realtime API throttles hard above that. Keep `valid`, treat `valid-risky` as catch-all (a judgment call by segment), drop `invalid`. Full detail in `/email-verification`.
@@ -75,7 +75,7 @@ No export is send-ready. Three steps, in order, and AI Ark lists get all of them
 3. **The MX check, mandatory and automatic:**
 
 ```bash
-npx tsx skills/list-hygiene/scripts/mx-exclusion-check.ts --input leads.csv --out sendable.csv
+npx tsx skills/list-hygiene/scripts/mx-exclusion-check.ts --csv leads.csv
 ```
 
 Mimecast and Barracuda protected domains reject cold mail from new senders on POLICY, at the connection level, regardless of address validity. They're a small share of any list and an outsized share of all bounces. Verification cannot fix this because it isn't an address problem, which is why AI Ark lists skip verification but never skip the MX check.
