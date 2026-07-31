@@ -76,28 +76,36 @@ Iterate until every segment clears its volume share AND the back page is clean. 
 
 ### 5. Export (confirm first)
 
-The export is asynchronous: the API takes the search, returns a tracking ID, processes in the background, then you page through the results. The reference script handles all of it:
+The export is asynchronous: the API takes the search, returns a tracking ID, processes in the background, then you page through the results. The reference script handles all of it, driven by a targeting config file:
 
-```bash
-npx tsx scripts/ai-ark-export.ts \
-  --titles "Head of Operations,VP Operations,Operations Director" \
-  --exclude-titles "Assistant,Coordinator,Intern,Analyst" \
-  --industries "logistics and supply chain" \
-  --size 50-500 \
-  --locations "United Kingdom,Germany,Netherlands" \
-  --exclude-keywords "agency,consultancy,recruiting" \
-  --out leads.csv
+```json
+// targeting.json
+{
+  "titlesInclude": ["Head of Operations", "VP Operations", "Operations Director"],
+  "titlesExclude": ["Assistant", "Coordinator", "Intern", "Analyst"],
+  "industriesInclude": ["logistics and supply chain"],
+  "employeeSize": [50, 500],
+  "locations": ["Europe::United Kingdom", "Europe::Germany", "Europe::Netherlands"],
+  "companyKeywordExclude": ["agency", "consultancy", "recruiting"],
+  "size": 2000
+}
 ```
 
-What it does:
+```bash
+npx tsx scripts/ai-ark-export.ts --preview --config targeting.json   # free look: total + sample
+npx tsx scripts/ai-ark-export.ts --submit --config targeting.json    # confirms cost, then starts the export
+npx tsx scripts/ai-ark-export.ts --fetch                             # polls to DONE, writes export-leads.csv
+```
 
-1. Runs the search as a preview and prints the total record count and estimated credit cost
-2. **Stops and asks you to confirm** before spending anything
-3. Submits the export with a placeholder webhook URL (the API requires a webhook field even if you poll; pass any URL you control)
-4. Polls the tracking ID until the export finishes (a 409 while polling just means still processing, it keeps waiting)
-5. Pages through the results and writes `leads.csv`
+What the submit/fetch pair does:
 
-Run `npx tsx scripts/ai-ark-export.ts --help` for the full flag list. Max 10,000 records per export request; the script splits bigger jobs.
+1. Shows the export size, cost (about 1 credit per record), and your credit balance, then **stops and asks you to confirm** before spending anything
+2. Submits the export with a placeholder webhook URL (the API requires a webhook field even if you poll)
+3. Persists the tracking ID to `.aiark-tracks.json`, so a killed run resumes with `--fetch`
+4. Polls until the export finishes (a 409 while polling just means still processing, it keeps waiting)
+5. Pages through the results and writes `export-leads.csv`
+
+The `size` field in the config controls spend. Max 10,000 records per export request; split bigger jobs into multiple configs (for example by employee-size band).
 
 ### 6. Hygiene before anything touches a sending tool
 
