@@ -14,21 +14,23 @@ Start here if you've never sent a cold email. This file covers whether this syst
 
 Yes to all four? Keep going.
 
-## Accounts to create
+## Accounts to create, starting today
 
-Create these before touching anything else. Only the first two are strictly required; the infrastructure pair is skippable if you somehow already have warmed inboxes.
+Three of these have real lead time. Kick all three off in parallel on day one, before you write a word of strategy: EmailBison approval isn't instant, and warmup is 2-3 weeks no matter when you start it. Everything downstream of them can happen while they cook.
+
+### EmailBison (sending) - required, start this FIRST
+The sending platform. Invite-only, no free trial: request access at [emailbison.com](https://emailbison.com) and expect a wait before you're in, so don't leave this until you're otherwise ready. Pricing is a flat $599/mo for 500,000 emails, no per-seat fees. It's white-labeled, so your instance lives at whatever domain you're given on approval; that URL is your `EMAILBISON_BASE_URL`. Once in, create an API token in your workspace settings. Note: API keys are scoped per workspace, and workspaces can only be created in the UI, not the API.
+
+If $599/mo is too much to commit before you've tested the system, this repo's copy, offer, and list-building skills all work independently of the sending platform; you'd just swap the EmailBison-specific skills and scripts for whatever you use instead.
+
+### Domains and inboxes (Dynadot + Zapmail) - required unless you have warmed senders, start this FIRST too
+Your longest lead time item, full stop: 2-3 weeks of mandatory warmup before anything real can send, and no way to compress it. Start `/domain-inbox-setup` on day one.
+
+- **Dynadot** ([dynadot.com](https://www.dynadot.com)), domain registrar with a workable API. After signup: fund your wallet (the purchase script checks the balance but can't top it up), enable API access under Tools, and **whitelist your current IP address**. Un-whitelisted IPs get refused and the errors are not always obvious.
+- **Zapmail** ([zapmail.ai](https://zapmail.ai)), provisions the actual sending inboxes on your domains and handles SPF/DKIM/DMARC automatically, which is most of the reason I use it. API key is in settings.
 
 ### AI Ark (list building) - required
-The B2B contact database every list in this system comes from. Sign up, then find the developer portal and generate an API key. Buy credits when you're ready to export; **previews are free, exports cost about 1 credit per record**, so your first sessions cost nothing.
-
-### EmailBison (sending) - required
-The sending platform. It's white-labeled, so your instance lives at whatever domain you signed up through; that URL is your `EMAILBISON_BASE_URL`. Create an API token in your workspace settings. Note: API keys are scoped per workspace, and workspaces can only be created in the UI, not the API.
-
-### Dynadot (domains) - required unless you have inboxes
-Domain registrar with a workable API. After signup: fund your wallet (the purchase script checks the balance but can't top it up), enable API access under Tools, and **whitelist your current IP address**. Un-whitelisted IPs get refused and the errors are not always obvious.
-
-### Zapmail (inboxes) - required unless you have inboxes
-Provisions the actual sending inboxes on your domains and handles SPF/DKIM/DMARC automatically, which is most of the reason I use it. API key is in settings.
+The B2B contact database every list in this system comes from. Sign up free at [ai-ark.com](https://ai-ark.com): the free tier gives 100 credits/month and previews up to 25 records, enough to test the skill before you pay. Find the developer portal and generate an API key. Paid plans start at $49/mo for 5,000 credits; **exports cost about 1 credit per record** (roughly a cent a lead), previews are free.
 
 ### Kitt (verification) - optional
 Only needed if you'll import lists from OUTSIDE AI Ark (scraped, bought, CRM exports). AI Ark exports are verified at source and never get re-verified; that rule is absolute in this system. Skip Kitt entirely until the day you bring your own list.
@@ -39,8 +41,8 @@ Only needed if you'll import lists from OUTSIDE AI Ark (scraped, bought, CRM exp
 |---|---|---|
 | 20 x .com domains (Dynadot) | ~$12 each, ~$240 | Annual, up front |
 | Zapmail, 40 inboxes | ~$60/mo | Monthly |
-| EmailBison subscription | varies by instance | Monthly |
-| AI Ark credits | ~1 credit per exported lead | As needed; previews free |
+| EmailBison subscription | $599/mo flat, 500k emails included | Monthly |
+| AI Ark credits | free tier: 100 credits/mo; paid from $49/mo for 5,000 | As needed; previews free |
 | Kitt credits | optional | Only for outside lists |
 
 Two honest notes. First, the domain spend scales down cleanly: 10 domains and 20 inboxes is a perfectly good start at half the cost, you'll just test more slowly. Second, the biggest cost of cold email is never the tools, it's the weeks you lose to skipped steps. Budget patience.

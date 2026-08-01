@@ -6,6 +6,16 @@ Clone the repo, bring your own API keys, point Claude Code at it, and go from ze
 
 **New here?** Invoke `/cold-email-kickoff`. It walks you through ICP, offer, strategy, and plan in one guided flow, then hands you to the right next skill.
 
+## Before you start: three things have lead time
+
+Get these moving on day one, in parallel, before you touch strategy or copy. Everything else in this repo can wait for them; they can't wait for anything else.
+
+1. **EmailBison** (sending platform). Invite-only, no free trial, flat $599/mo for 500,000 emails. Request access at [emailbison.com](https://emailbison.com). Approval isn't instant, so start this first regardless of what else you're doing. If $599/mo doesn't make sense yet (you're testing this out, not running an agency), any transactional-email-friendly cold sending platform works with this repo; you'll just need to swap the EmailBison-specific skills and scripts for your platform's equivalent.
+2. **AI Ark** (list building). Sign up free at [ai-ark.com](https://ai-ark.com); the free tier gives you 100 credits/month and previews up to 25 records at a time, enough to test the skills before you pay. Paid plans start at $49/mo for 5,000 credits (roughly a cent per lead exported). Grab your API key from the developer section of the dashboard once you're in.
+3. **Domains and inboxes** (`/domain-inbox-setup`). If you don't already have warmed senders, this is your longest lead time item: 2-3 weeks of mandatory warmup before you can send anything real. Needs Dynadot and Zapmail accounts ([dynadot.com](https://www.dynadot.com), [zapmail.ai](https://zapmail.ai)). Start it day one and use the warmup window to build your list and write your copy; you should be launch-ready the day it finishes.
+
+Everything else (Kitt, for verifying lists you bring yourself) can wait until you actually need it.
+
 ## What's in here
 
 21 skills plus a full starter kit, organized in 6 tracks.

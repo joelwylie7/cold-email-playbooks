@@ -26,11 +26,11 @@ Realistic cost (all approximate, check current pricing yourself):
 |---|---|---|
 | 20 x .com domains on Dynadot | ~$12 each, ~$240/yr | Paid annually. Start with 10 if budget is tight. |
 | Zapmail, 40 inboxes | ~$60/mo | 2 inboxes per domain across 20 domains. |
-| AI Ark export credits | ~1 credit per lead | Previews are free. A 5,000-lead list is roughly 5,000 credits. |
-| EmailBison subscription | varies | White-labeled platform, pricing depends on your instance. |
+| AI Ark export credits | free tier: 100/mo. Paid from $49/mo for 5,000 | Previews are free. Exports cost about 1 credit per lead. |
+| EmailBison subscription | $599/mo flat, 500k emails included | Invite-only, no free trial. Apply early, approval takes time. |
 | Kitt verification | optional | Only for lists you bring from elsewhere. AI Ark exports never need it. |
 
-Budget roughly $300-500 for month one depending on your EmailBison plan and list size. Cheaper than one bad hire, and everything except the domains is monthly.
+Budget roughly $300-500 for month one on domains, inboxes, and list credits, plus the $599/mo EmailBison subscription once you're past testing. EmailBison and the domain/inbox setup both have lead time (approval, warmup), so start both on day one regardless of where you are on the rest.
 
 ## The end-to-end flow
 

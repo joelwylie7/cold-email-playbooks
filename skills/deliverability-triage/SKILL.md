@@ -41,7 +41,7 @@ Also get the rate, not just the count: `bounced / emails_sent` from `POST /api/c
 
 For each bounced recipient's domain, look up the MX record (`dig +short MX domain.com`) and classify the mail provider: Google, Microsoft 365, Proofpoint, Mimecast, Barracuda, and so on.
 
-The tell you're looking for: **an ESP that's a small share of your list but a huge share of your bounces.** That's a connection-level reputation rejection, nothing to do with address validity. I have watched a single-digit share of a list on one of these gateways produce the overwhelming majority of its bounces.
+The tell you're looking for: **an ESP that's a small share of your list but a huge share of your bounces.** That's a connection-level reputation rejection, nothing to do with address validity. Mimecast and Barracuda are the two repeat offenders: they reject new-domain cold mail on policy, not on content. `/list-hygiene` excludes both automatically before anything gets sent, so this pattern should be rare if you ran it. If you're seeing it anyway, the exclusion step got skipped.
 
 - **Mimecast or Barracuda showing up at all: hard-exclude, don't verify.** They reject new-domain cold mail on policy at close to 100%, independent of whether the address exists. Strip every Mimecast and Barracuda lead from the send set and exclude them at list build going forward (see `/list-hygiene`). No verifier can fix a policy rejection.
 - One ESP over-indexing but not those two: read Step 3's codes for that ESP. Could be reputation on young domains (warmup problem) or that provider's directory-reject behaviour.
