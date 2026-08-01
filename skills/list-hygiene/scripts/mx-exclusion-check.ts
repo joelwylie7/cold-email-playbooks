@@ -27,6 +27,11 @@ async function mxHosts(domain: string): Promise<string> {
   }
 }
 
+function domainOf(row: Record<string, string>, col: string): string {
+  const email = String(row[col] ?? "").trim().toLowerCase();
+  return email.includes("@") ? email.split("@")[1] : "";
+}
+
 async function main() {
   const { flags } = parseArgs();
   const csvPath = flags.csv as string;
@@ -37,9 +42,12 @@ async function main() {
   }
 
   const rows = readCsv(csvPath);
-  const domains = Array.from(new Set(
-    rows.map(r => String(r[col] ?? "").split("@")[1]?.toLowerCase()).filter(Boolean)
-  ));
+  if (rows.length && rows[0][col] === undefined) {
+    console.error(`Column "${col}" not found. Columns: ${Object.keys(rows[0]).join(", ")}`);
+    process.exit(1);
+  }
+
+  const domains = Array.from(new Set(rows.map(r => domainOf(r, col)).filter(Boolean)));
   console.log(`${rows.length} rows, ${domains.length} unique domains. Resolving MX records...`);
 
   const queue = createQueue(20);
@@ -55,8 +63,10 @@ async function main() {
 
   const sendable: Record<string, string>[] = [];
   const excluded: Record<string, string>[] = [];
+  let noEmail = 0;
   for (const r of rows) {
-    const d = String(r[col] ?? "").split("@")[1]?.toLowerCase() ?? "";
+    const d = domainOf(r, col);
+    if (!d) { excluded.push({ ...r, matched_mx: "(no valid email)" }); noEmail++; continue; }
     if (badDomains.has(d)) excluded.push({ ...r, matched_mx: badDomains.get(d)! });
     else sendable.push(r);
   }
@@ -64,7 +74,7 @@ async function main() {
   writeCsv("sendable-leads.csv", sendable);
   writeCsv("excluded-leads.csv", excluded);
   console.log(`\n\nSendable: ${sendable.length} → sendable-leads.csv`);
-  console.log(`Excluded (Mimecast/Barracuda): ${excluded.length} → excluded-leads.csv`);
+  console.log(`Excluded: ${excluded.length} → excluded-leads.csv (${excluded.length - noEmail} Mimecast/Barracuda, ${noEmail} missing or invalid email)`);
   console.log(`\nNext: /emailbison-campaign-launch with sendable-leads.csv.`);
 }
 
