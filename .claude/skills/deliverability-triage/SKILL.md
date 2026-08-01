@@ -5,7 +5,7 @@ description: "Diagnose a bounce or deliverability problem properly before touchi
 
 # Deliverability Triage: diagnose first, then pick the lever
 
-The reflex when bounces climb is "re-verify the list". Nine times out of ten that's wrong. Re-verification fixes exactly one of the five bounce causes (a genuine verifier miss on a non-catch-all domain). It does nothing for ESP reputation blocks, catch-all dead mailboxes, spam-word content, or under-warmed domains. Spending money on verification before you know which problem you have is guessing with a credit card.
+The reflex when bounces climb is "re-verify the list". Nine times out of ten that's wrong. Re-verification fixes exactly one of the five bounce causes (a genuine verifier miss on a non-catch-all domain). It does nothing for ESP (the receiving mail provider: Gmail, Outlook, a corporate gateway) reputation blocks, catch-all dead mailboxes, spam-word content, or under-warmed domains. Spending money on verification before you know which problem you have is guessing with a credit card.
 
 The rule this skill enforces: **a bounce number without a diagnosis is worthless.** "6% bounce" tells you nothing. "6% bounce, 64% of it from one security ESP that's 4% of the list, all policy-rejection codes" tells you exactly what to do, and it isn't verification.
 

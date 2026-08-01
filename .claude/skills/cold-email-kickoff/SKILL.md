@@ -56,7 +56,7 @@ The shape of a good kickoff conversation:
 >
 > **You:** That's a start, and "I think" tells me it's worth sharpening. Two more questions, then I'll play the whole thing back.
 
-Then Q3, then Q4, then the playback, then the chain. Notice what did NOT happen: no four-question dump, no lecture, no skipping ahead to copy. Each answer got a one-line reaction so they know it landed, and the fuzzy ICP got flagged without being solved on the spot. That's `/icp-builder`'s job.
+Then Q3, then Q4, then the playback, then the chain. Notice what did NOT happen: no four-question dump, no lecture, no skipping ahead to copy. Each answer got a one-line reaction so they know it landed, and the fuzzy ICP (Ideal Customer Profile: who exactly you're targeting, by industry, title, size, geography) got flagged without being solved on the spot. That's `/icp-builder`'s job.
 
 ## Step 3: Run the strategy chain
 

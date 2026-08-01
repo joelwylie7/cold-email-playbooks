@@ -100,4 +100,4 @@ Every email obeys the `03-copywriting.md` rules: 50-90 words or fewer, name inli
 
 ## Next
 
-`/sequence-architecture` for the full doctrine, then `/spintax-depth` once variants have real volume behind them. Infrastructure next: `05-domain-inbox-setup.md`.
+`/sequence-architecture` for the full doctrine, then `/spintax-depth` (spintax is a `{this|that}` syntax that randomly swaps in one of several wordings each send, so no two emails read identically) once variants have real volume behind them. Infrastructure next: `05-domain-inbox-setup.md`.

@@ -4,6 +4,8 @@ Open-source [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/
 
 Clone the repo, bring your own API keys, point Claude Code at it, and go from zero to a running campaign.
 
+**Never used Claude Code before?** It's Anthropic's terminal-based AI coding agent: install from [claude.com/claude-code](https://claude.com/claude-code), and it runs on either a Claude subscription (Pro or Max) or metered API billing, so there's a cost on top of the tools this repo asks you to buy. A "skill" is just a markdown file with instructions; Claude reads the ones in this repo and follows them, either automatically when what you say matches, or directly when you type `/skill-name` in the terminal.
+
 **New here?** Invoke `/cold-email-kickoff`. It walks you through ICP, offer, strategy, and plan in one guided flow, then hands you to the right next skill.
 
 ## Before you start: three things have lead time

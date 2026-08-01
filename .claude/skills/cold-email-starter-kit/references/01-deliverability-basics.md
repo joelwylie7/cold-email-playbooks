@@ -12,7 +12,7 @@ This isn't a hack. It is how every serious cold email operation works.
 
 ## The anatomy of a send
 
-When your email hits a receiving server (Google, Microsoft, or a corporate gateway), the spam decision weighs roughly five things:
+When your email hits a receiving server (Google, Microsoft, or a corporate gateway, a company's own mail filter sitting in front of their inbox, like Mimecast or Barracuda), the spam decision weighs roughly five things:
 
 1. **Sender reputation.** Has this domain and inbox sent mail people engaged with before?
 2. **Authentication.** Do SPF, DKIM, and DMARC check out?

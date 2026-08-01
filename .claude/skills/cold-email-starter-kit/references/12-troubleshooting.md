@@ -25,7 +25,7 @@ Symptom, cause, fix. Start here when something breaks. Most of these I hit perso
 | Leads uploaded but custom variables are missing or the upload 422s | `custom_variables` sent as a flat map instead of an array of `{name, value}` objects | Shape it as `[{"name":"CITY","value":"London"}]`, names UPPERCASE. And never name one `COMPANY` |
 | Lead attach 422s | Bounced leads in the batch; the platform remembers and refuses them | Filter bounced-status leads out before attaching. Their presence means an upstream filter is broken |
 | "Campaign is active but nothing is sending" | Zero senders attached, or you're outside the schedule window, or you trusted the schedule status label | Check `emails_sent`, attached sender count, and the schedule window. Labels lie; counts don't |
-| High bounces | Several possible causes, and the fix depends entirely on which | Do NOT reflex re-verify. Run `/deliverability-triage`: pull actual bounce reasons, break down by ESP and SMTP code, then pick the one right lever |
+| High bounces | Several possible causes, and the fix depends entirely on which | Do NOT reflex re-verify. Run `/deliverability-triage`: pull actual bounce reasons, break down by ESP (the receiving mail provider: Gmail, Outlook, a corporate gateway) and SMTP code, then pick the one right lever |
 | Volume going out, replies coming in, nobody interested | The offer, not the infrastructure. Deliverability problems look like silence; a bad offer looks like polite nos | Stop tweaking copy and run `/offer-framing`. Under 5% interested means offer or list; 0% with volume means pause first |
 
 ---

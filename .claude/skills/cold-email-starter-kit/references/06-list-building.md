@@ -64,7 +64,7 @@ polls until done (a 409 while polling just means still processing) and pages the
 npx tsx ${CLAUDE_PROJECT_DIR}/.claude/skills/email-verification/scripts/kitt-verify.ts --csv leads.csv --cap 500
 ```
 
-Resumable, capped per run, confirms cost before spending, and holds concurrency at 3 because the realtime API throttles hard above that. Keep `valid`, treat `valid-risky` as catch-all (a judgment call by segment), drop `invalid`. Full detail in `/email-verification`.
+Resumable, capped per run, confirms cost before spending, and holds concurrency at 3 because the realtime API throttles hard above that. Keep `valid`, treat `valid-risky` as catch-all (a mail server that accepts mail to ANY address at the domain, so the verifier can't confirm the specific mailbox is real, a judgment call by segment), drop `invalid`. Full detail in `/email-verification`.
 
 ## 6. Hygiene: always, every list, every source
 
