@@ -118,7 +118,7 @@ cold-email-playbooks/
   README.md
   .env.example          # template for your API keys
   docs/roadmap.md       # "which skill do I need right now" map
-  skills/
+  .claude/skills/
     <skill-name>/
       SKILL.md          # the skill definition (required)
       scripts/          # runnable code (npx tsx)
@@ -126,7 +126,7 @@ cold-email-playbooks/
   profiles/             # YOUR profile.yaml + outputs (gitignored, never ships)
 ```
 
-Every skill folder is self-contained: copy one folder out and it still works on its own.
+Skills live at `.claude/skills/<name>/`, the standard location Claude Code auto-loads project skills from. Every skill folder is self-contained: copy one out to another project's `.claude/skills/<name>/` and it still works on its own.
 
 ## A note on ethics
 

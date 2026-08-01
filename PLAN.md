@@ -197,8 +197,74 @@ paid from $49/mo) with real researched pricing/signup info. Mimecast/Barracuda
 messaging simplified repo-wide to a flat "we exclude it automatically" policy,
 no stats cited.
 
+Done 2026-08-01 (big review pass): 4 parallel review agents (link integrity,
+doctrine consistency, script safety, fresh-eyes beginner UX) + extensive manual
+live testing of every script's error paths, edge cases, and money-confirm gates.
+
+**Critical structural fix: skills moved from `skills/` to `.claude/skills/`.**
+Confirmed via current Claude Code docs (code.claude.com/docs/en/skills) that
+project skills MUST live at `.claude/skills/<name>/SKILL.md` to be auto-loaded;
+the repo as originally built would NOT have worked when cloned and invoked.
+All script path references updated to use `${CLAUDE_SKILL_DIR}` (own scripts)
+and `${CLAUDE_PROJECT_DIR}/.claude/skills/<name>/...` (cross-skill refs from the
+starter kit) per Claude Code's documented substitution mechanism — this also
+makes individually-shared skill folders resolve their own scripts correctly
+regardless of where they're installed. NOTE: could not get 100% empirical
+proof of auto-discovery from inside this build session (it runs in a different
+Agent-SDK-based host, not the standalone Claude Code CLI this repo targets) —
+recommend Joel do a real smoke test: clone fresh, run actual `claude` CLI,
+confirm `/cold-email-kickoff` autocompletes and invokes.
+
+Other bugs found and fixed this pass:
+- `_lib.ts` had 2 latent NUL bytes in `parseArgs` (present since the very first
+  Write, never triggered because nothing used the affected `multiFlag` path).
+  Fixed across all 6 copies; also simplified `parseArgs` to last-value-wins and
+  removed the unused `multiFlag`/buggy join-then-split design entirely.
+- `_lib.ts`'s `.env` walk-up depth was hardcoded to the OLD directory nesting;
+  after the `.claude/` move it would have silently stopped one level short of
+  ever reaching the repo-root `.env`. Fixed (depth 4→5) and live-verified.
+- `package.json`'s `verify` script and `setup-env.sh`'s root-path calculation
+  both still pointed at the old `skills/` depth; fixed and tested.
+- `mx-exclusion-check.ts`: a CSV with no email column silently marked every row
+  "sendable"; blank/malformed emails also passed through uncaught. Fixed to
+  validate the column exists and route bad rows to excluded with a reason.
+- `emailbison-create-campaign.ts`: settings PATCH was missing `can_unsubscribe`
+  and `reputation_building`, two of the five booleans our own API extract says
+  get silently reset if omitted. Fixed with `can_unsubscribe: false` (matches
+  this system's reply-based opt-out doctrine exactly) and `reputation_building:
+  true`. Also added steps.json validation (empty array / missing variants was
+  either lying about success or crashing unhelpfully).
+- `zapmail-setup.ts`: inbox creation (billable, irreversible) had no state
+  persistence and an unguarded fetch — a crash mid-run lost all record of what
+  was already paid for, risking double-billing on retry. Fixed: resumable state
+  file, try/catch around the batch call.
+- `ai-ark-list-builder`'s "check the back pages" instruction described behavior
+  the `--preview` flag didn't actually implement (hardcoded 10 rows, one page).
+  This was a real functional gap, not just a doc error — extended the script to
+  fetch the true back page automatically. Live-tested three cases: small
+  result set (skips, nothing to check), medium (fetches the true last page),
+  and huge/290k-match (discovered AI Ark caps pagination at a 10,000-record
+  offset window; handled gracefully with a clear "too broad, narrow it" message
+  instead of crashing).
+- Dynadot `set_ns` bulk comma-joined domain param is inherited from Eric's code
+  and matches his precedent, but is unverified against a live account by this
+  repo (no test key available). Left as-is (rewriting untested code into a
+  different untested variant isn't obviously safer) but added a comment + a
+  printed reminder to spot-check 1-2 domains in the Dynadot dashboard before
+  the 20-minute DNS wait, so a silent partial failure surfaces fast.
+- Domain-inbox-setup docs claimed the generator "screens for profanity/spammy
+  fragments" and has a "Tier 3" fallback — neither exists in the script.
+  Corrected the docs rather than build unrequested new screening logic.
+- Simplified Mimecast/Barracuda messaging further per Joel: no percentages
+  anywhere, just "excluded automatically, always."
+
+Beginner-UX agent findings not yet acted on (open questions for Joel — see
+chat): softening the $599/mo EmailBison mention's placement, adding a Claude
+Code cost/access primer, defining ESP/spintax/catch-all/gateway inline on
+first use, a `--dry-run` mode for the domain-purchase flow.
+
 Remaining before publish:
-1. Joel does a final read-through.
+1. Joel does a final read-through + the recommended real-CLI smoke test.
 2. Flip the GitHub repo from private to public when happy
    (gh repo edit joelwylie7/cold-email-playbooks --visibility public).
 3. Delete PLAN.md and docs/api-extract-INTERNAL.md in the publish commit.

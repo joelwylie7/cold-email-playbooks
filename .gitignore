@@ -21,10 +21,14 @@ targeting.json
 steps.json
 .aiark-tracks.json
 .kitt-state.json
+.zapmail-inbox-state.json
 
 # OS / editor noise
 .DS_Store
 *.log
-.claude/
 .obsidian/
 .cursor/
+
+# Claude Code local-only state. .claude/skills/ IS the product, stays tracked.
+.claude/settings.local.json
+.claude/projects/

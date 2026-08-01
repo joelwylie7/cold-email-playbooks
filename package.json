@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Claude Code skills library for cold email: offers, copy, list building, infrastructure, sending, replies.",
   "scripts": {
-    "verify": "tsx skills/cold-email-starter-kit/scripts/verify-credentials.ts"
+    "verify": "tsx .claude/skills/cold-email-starter-kit/scripts/verify-credentials.ts"
   },
   "devDependencies": {
     "tsx": "^4.19.0",
