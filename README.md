@@ -65,7 +65,7 @@ This repo is designed for Claude Code. Install from https://claude.com/claude-co
 ### 2. Clone and configure
 
 ```bash
-git clone https://github.com/REPLACE-ME/cold-email-playbooks ~/cold-email-playbooks
+git clone https://github.com/joelwylie7/cold-email-playbooks ~/cold-email-playbooks
 cd ~/cold-email-playbooks
 npm install
 cp .env.example .env

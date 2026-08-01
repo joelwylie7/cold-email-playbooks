@@ -188,13 +188,20 @@ MX checker, EmailBison analytics (real workspace), full AI Ark export cycle
 all must-fixes applied (doc-script drift, money-confirm gates, gitignore
 coverage, real-stat generalization).
 
+Done 2026-08-01: GitHub repo created at github.com/joelwylie7/cold-email-playbooks
+(private), local pushed as `main`. README clone URL updated to the real repo.
+Added a "Before you start" lead-time section (README + 00-getting-started.md +
+starter-kit SKILL.md + .env.example + setup-env.sh) covering EmailBison
+(invite-only, $599/mo flat, apply early) and AI Ark (free tier 100 credits/mo,
+paid from $49/mo) with real researched pricing/signup info. Mimecast/Barracuda
+messaging simplified repo-wide to a flat "we exclude it automatically" policy,
+no stats cited.
+
 Remaining before publish:
-1. Joel reads the repo (start: README, then any skill).
-2. Joel decides: cite real anonymized results (the Mimecast 7%/77% stat is
-   currently generalized) or keep qualitative.
-3. Create the GitHub repo under Joel's personal account (need the handle),
-   push private, flip public when happy. Replace README's REPLACE-ME clone URL.
-4. Delete PLAN.md and docs/api-extract-INTERNAL.md in the publish commit.
+1. Joel does a final read-through.
+2. Flip the GitHub repo from private to public when happy
+   (gh repo edit joelwylie7/cold-email-playbooks --visibility public).
+3. Delete PLAN.md and docs/api-extract-INTERNAL.md in the publish commit.
 
 ## Open questions (running list)
 
