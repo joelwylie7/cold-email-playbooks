@@ -253,6 +253,13 @@ Proof rules regardless of placement:
   Re-run the scan after EVERY edit pass, including edits a client or teammate
   hands back. Someone asking for "free" in the copy doesn't override the list.
 
+## AI writing tells
+
+Cold copy dies fast if it reads like a machine wrote it. Before a set ships,
+check every variant against `docs/ai-writing-tells.md` (false binaries,
+stapled fragments, self-applause, throat-clearing, the rule of three, safe
+ranges, echo endings, and the rest). A match on any of them is a rewrite.
+
 ## Variables
 
 Double curly braces, ALL CAPS, underscores for spaces:
@@ -308,7 +315,8 @@ a colleague or a customer would send.
 7. **Run the kill pass.** Word count 50-90. No links, no domains, no email
    addresses. No calls, meetings, or time words. No em dashes. No banned words,
    CTAs, or framing. Spam scan including "free". Name inline in sentence one.
-   Exact numbers only. Variables formatted `{{LIKE_THIS}}`.
+   Exact numbers only. Variables formatted `{{LIKE_THIS}}`. Check against
+   `docs/ai-writing-tells.md`.
 8. **Run the diversity check** (below). Then output pure copy: every line on
    its own line, one blank line between variants, no commentary.
 
@@ -520,3 +528,6 @@ fired four times.
 - `/sequence-architecture` : turns these variants into the 4-step sequence
 - `/spintax-depth` : adds send-level variation once a variant has volume
 - `/pre-launch-qa` : the final gate before anything is activated
+
+See also `CLAUDE.md` and `docs/ai-writing-tells.md` for the writing
+standards every skill in this repo checks drafts against.

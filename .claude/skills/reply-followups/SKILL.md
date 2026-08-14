@@ -26,6 +26,8 @@ This is for people who REPLIED and stalled. Follow-up steps inside the cold sequ
 
 **3. Every touch ends on a varied CTA around the calendar link.** The booking link appears in every follow-up as a clickable hyperlink on natural anchor text, but the sentence around it changes every time. Never the same CTA structure twice in a row.
 
+**4. No AI writing tells.** Eight touches of stapled fragments and echo endings reads like a drip campaign, not a person following up. Check each touch against `docs/ai-writing-tells.md` before it goes in the sequence.
+
 ## The mechanics
 
 - **Spacing: minimum 3 days between touches.** My cadence: roughly days 3, 6, 10, 14, 18, 22, 26, 30 after your reply. The gaps widen as the sequence ages. Never tighter than 3 days, pressure reads as desperation.

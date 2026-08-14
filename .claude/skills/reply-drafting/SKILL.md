@@ -34,13 +34,15 @@ These are my rules. They're short because good replies are short.
 
 **7. Never over-templatize.** Shapes are fine, scripts are not. Every reply should read like it was written for this person after actually reading what they said, because it was. Answer their actual words, reference their actual company, respond to their actual question. If your reply would work pasted under any other prospect's message, it's not done.
 
+**8. No AI writing tells.** A reply full of false binaries, self-applause, or an "at the end of the day" summary reads like a bot, not a founder. Check against `docs/ai-writing-tells.md` before sending.
+
 ## Step-by-step process
 
 1. **Read their reply properly.** What did they actually say, what did they actually ask? Not the nearest scenario, their words.
 2. **Check what your cold email promised.** The reply has to make good on it. Pull the asset, findings, or answer you owe them.
 3. **Draft the shape:** acknowledge what they said, answer or deliver, then frame the next step softly with two exact slots and a clickable link.
 4. **Cut it down.** Match their length and energy. Remove every sentence that isn't acknowledging, delivering, or moving to the next step.
-5. **Check the tone.** Casual, confident, a smart human. No corporate filler, no "I hope this email finds you well", no exclamation-mark enthusiasm, no em dashes.
+5. **Check the tone.** Casual, confident, a smart human. No corporate filler, no "I hope this email finds you well", no exclamation-mark enthusiasm, no em dashes, no `docs/ai-writing-tells.md` patterns.
 6. **Send it now**, not after lunch.
 
 ## Worked examples
